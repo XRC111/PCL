@@ -29,11 +29,11 @@ Public Class PageInstanceScreenshot
         Reload()
     End Sub
 
-    Public Sub Refresh() Implements IRefreshable.Refresh
+    Private Sub PageInstanceScreenshot_PageEnter() Handles Me.PageEnter
         If IsLoaded Then Reload()
     End Sub
 
-    Public Sub PageOnEnter()
+    Public Sub Refresh() Implements IRefreshable.Refresh
         If IsLoaded Then Reload()
     End Sub
 
