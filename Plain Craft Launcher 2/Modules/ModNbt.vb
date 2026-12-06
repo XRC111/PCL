@@ -11,13 +11,13 @@ Module ModNbt
     Public Enum NbtType As Byte
         [End] = 0
         [Byte] = 1
-        Short = 2
-        Int = 3
-        Long = 4
-        Single = 5
-        Double = 6
+        [Short] = 2
+        [Integer] = 3
+        [Long] = 4
+        [Single] = 5
+        [Double] = 6
         ByteArray = 7
-        String = 8
+        [String] = 8
         List = 9
         Compound = 10
         IntArray = 11
