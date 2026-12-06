@@ -58,11 +58,11 @@ Public Class PageInstanceSaves
         Reload()
     End Sub
 
-    Public Sub Refresh() Implements IRefreshable.Refresh
+    Private Sub PageInstanceSaves_PageEnter() Handles Me.PageEnter
         If IsLoaded Then Reload()
     End Sub
 
-    Public Sub PageOnEnter()
+    Public Sub Refresh() Implements IRefreshable.Refresh
         If IsLoaded Then Reload()
     End Sub
 
