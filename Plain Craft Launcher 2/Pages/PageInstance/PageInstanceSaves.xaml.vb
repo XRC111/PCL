@@ -151,11 +151,15 @@ Public Class PageInstanceSaves
         BtnCopy.ToolTip = "复制文件夹路径"
         AddHandler BtnCopy.Click, Sub(ss, ee) CopySave(CType(ss.Tag, String))
 
+        Dim BtnDatapack As New MyIconButton With {.LogoScale = 1, .Logo = Logo.IconButtonEdit, .Tag = Entry.FolderPath}
+        BtnDatapack.ToolTip = "管理数据包"
+        AddHandler BtnDatapack.Click, Sub(ss, ee) OpenDatapacks(CType(ss.Tag, String))
+
         Dim BtnDelete As New MyIconButton With {.LogoScale = 1, .Logo = Logo.IconButtonDelete, .Tag = Item}
         BtnDelete.ToolTip = "删除"
         AddHandler BtnDelete.Click, AddressOf DeleteSave_Click
 
-        Item.Buttons = {BtnOpen, BtnInfo, BtnCopy, BtnDelete}
+        Item.Buttons = {BtnOpen, BtnInfo, BtnDatapack, BtnCopy, BtnDelete}
         Return Item
     End Function
 
@@ -232,6 +236,15 @@ Public Class PageInstanceSaves
                  "修改时间：" & SafeWriteTime(Folder).ToString("yyyy-MM-dd HH:mm:ss"),
                  "存档详情", "打开文件夹", "关闭",
                  Button1Action:=Sub() OpenFolder(Folder))
+    End Sub
+
+    Private Sub OpenDatapacks(Folder As String)
+        If String.IsNullOrEmpty(Folder) OrElse Not Directory.Exists(Folder) Then
+            Hint("存档文件夹不存在", HintType.Red)
+            Return
+        End If
+        PageInstanceDatapack.TargetSaveFolder = Folder
+        FrmInstanceLeft.PageChange(FormMain.PageSubType.InstanceDatapack)
     End Sub
 
     Private Sub CopySave(Folder As String)

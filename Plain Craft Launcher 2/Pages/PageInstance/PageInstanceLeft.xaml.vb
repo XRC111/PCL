@@ -66,6 +66,9 @@ Public Class PageInstanceLeft
             Case FormMain.PageSubType.InstanceServer
                 If FrmInstanceServer Is Nothing Then FrmInstanceServer = New PageInstanceServer
                 Return FrmInstanceServer
+            Case FormMain.PageSubType.InstanceDatapack
+                If FrmInstanceDatapack Is Nothing Then FrmInstanceDatapack = New PageInstanceDatapack
+                Return FrmInstanceDatapack
             Case Else
                 Throw New Exception("未知的版本设置子页面种类：" & ID)
         End Select
