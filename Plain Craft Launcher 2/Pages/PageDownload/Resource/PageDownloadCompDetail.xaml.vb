@@ -322,6 +322,7 @@ GroupDone:
         '决定按钮显示
         BtnIntroWeb.Text = $"转到 {Project.Platform}"
         BtnIntroWiki.Visibility = If(Project.WikiId = 0, Visibility.Collapsed, Visibility.Visible)
+        RefreshFavoriteButton()
 
         AniControlEnabled -= 1
     End Sub
@@ -547,6 +548,23 @@ GroupDone:
     Private Sub BtnIntroCopy_Click(sender As Object, e As EventArgs) Handles BtnIntroCopy.Click
         ClipboardSet(ResourceItem.LabTitle.Text & ResourceItem.LabTitleRaw.Text)
     End Sub
+
+#Region "收藏（移植自 CE CompFavorites）"
+
+    Private Sub RefreshFavoriteButton()
+        If Project Is Nothing Then Return
+        Dim Favorited = ModCompFavorites.IsFavorited(Project.Id, CInt(Project.Platform))
+        BtnFavorite.Text = If(Favorited, "已收藏", "收藏")
+    End Sub
+
+    Private Sub BtnFavorite_Click(sender As Object, e As EventArgs) Handles BtnFavorite.Click
+        If Project Is Nothing Then Return
+        Dim NowFavorited = ModCompFavorites.Toggle(Project.Id, CInt(Project.Platform), CInt(Project.Types), Project.TranslatedName)
+        RefreshFavoriteButton()
+        Hint(If(NowFavorited, "已加入收藏夹", "已取消收藏"), Log:=False)
+    End Sub
+
+#End Region
 
     'Mod / 数据包 互相跳转
     Private Sub HintAlternative_Click() Handles HintAlternative.Click
