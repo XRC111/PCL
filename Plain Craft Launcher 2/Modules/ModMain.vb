@@ -416,6 +416,7 @@ EndHint:
     Public FrmInstanceExport As PageInstanceExport
     Public FrmInstanceSaves As PageInstanceSaves
     Public FrmInstanceScreenshot As PageInstanceScreenshot
+    Public FrmInstanceServer As PageInstanceServer
     Public FrmDownloadModify As PageDownloadModify
 
     '资源信息分页声明

@@ -1,0 +1,42 @@
+<local:MyPageRight
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:PCL" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d" x:Class="PageInstanceServer"
+    PanScroll="PanBack">
+    <Grid>
+        <Grid x:Name="PanAllBack">
+            <local:MyScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="PanBack">
+                <StackPanel x:Name="PanMain" Margin="25,10,25,10" Grid.IsSharedSizeScope="True">
+                    <local:MySearchBox Margin="0,15" HintText="搜索服务器名称 / 地址" x:Name="SearchBox" />
+                    <local:MyCard Margin="0,0,0,15" x:Name="PanManage">
+                        <Grid Margin="15,15,0,15" Height="35">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Button" />
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Button" />
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Button" />
+                            </Grid.ColumnDefinitions>
+                            <local:MyButton x:Name="BtnAdd" Grid.Column="0" MinWidth="120" Text="添加服务器" Padding="13,0" Margin="0,0,15,0" HorizontalAlignment="Left" ColorType="Highlight" />
+                            <local:MyButton x:Name="BtnRefresh" Grid.Column="1" MinWidth="110" Text="刷新列表" Padding="13,0" Margin="0,0,15,0" HorizontalAlignment="Left" />
+                            <local:MyButton x:Name="BtnOpenFile" Grid.Column="2" MinWidth="110" Text="打开 servers.dat" Padding="13,0" Margin="0,0,15,0" HorizontalAlignment="Left" />
+                        </Grid>
+                    </local:MyCard>
+                    <local:MyCard x:Name="PanListBack" VerticalAlignment="Top" Margin="0,0,0,14" Title="服务器列表" MinHeight="55">
+                        <StackPanel Margin="20,48,18,22" Name="PanList" VerticalAlignment="Top" />
+                    </local:MyCard>
+                </StackPanel>
+            </local:MyScrollViewer>
+            <local:MyCard HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40" x:Name="PanEmpty">
+                <StackPanel Margin="20,17">
+                    <TextBlock Margin="0,0,0,9" HorizontalAlignment="Center" Text="还没有保存的服务器" FontSize="19" UseLayoutRounding="True" SnapsToDevicePixels="True" Foreground="{DynamicResource ColorBrush3}" />
+                    <Rectangle HorizontalAlignment="Stretch" Height="2" Fill="{DynamicResource ColorBrush3}" />
+                    <TextBlock Margin="10,10,10,0" Text="你可以添加一个服务器地址，或进入游戏在多玩家页面添加后回到这里刷新。" TextWrapping="Wrap" />
+                    <local:MyButton Height="35" HorizontalAlignment="Center" x:Name="BtnEmptyAdd" MinWidth="160" Text="添加服务器" Margin="0,20,0,5" Padding="13,0" ColorType="Highlight" />
+                </StackPanel>
+            </local:MyCard>
+        </Grid>
+        <local:MyCard HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40,0" SnapsToDevicePixels="True" x:Name="PanLoad" UseAnimation="False">
+            <local:MyLoading Text="正在读取服务器列表" Margin="20,20,20,17" x:Name="Load" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </local:MyCard>
+    </Grid>
+</local:MyPageRight>
