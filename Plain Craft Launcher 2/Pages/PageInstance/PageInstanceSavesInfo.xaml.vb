@@ -98,7 +98,7 @@ Partial Class PageInstanceSavesInfo
 
             '作弊命令（byte 字段，安全）
             Dim AllowCommands = (Data.GetByte("AllowCommands", 0) = 1)
-            CheckAllowCommands = New MyCheckBox With {.Content = "允许作弊命令", .Checked = AllowCommands, .Margin = New Thickness(0, 0, 0, 8)}
+            CheckAllowCommands = New MyCheckBox With {.Text = "允许作弊命令", .Checked = AllowCommands, .Margin = New Thickness(0, 0, 0, 8)}
             PanSettingsRows.Children.Add(CheckAllowCommands)
             AddHandler CheckAllowCommands.Change, AddressOf Setting_Changed2
 
@@ -117,7 +117,7 @@ Partial Class PageInstanceSavesInfo
             '难度锁定（仅非极限模式）
             If Not IsHardcore Then
                 Dim IsLocked = ReadDifficultyLocked(Data)
-                CheckLockDifficulty = New MyCheckBox With {.Content = "锁定难度", .Checked = IsLocked, .Margin = New Thickness(0, 0, 0, 12)}
+                CheckLockDifficulty = New MyCheckBox With {.Text = "锁定难度", .Checked = IsLocked, .Margin = New Thickness(0, 0, 0, 12)}
                 PanSettingsRows.Children.Add(CheckLockDifficulty)
                 AddHandler CheckLockDifficulty.Change, AddressOf Setting_Changed2
             Else
