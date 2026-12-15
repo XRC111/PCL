@@ -1253,6 +1253,7 @@ Public Class FormMain
         InstanceScreenshot = 7
         InstanceServer = 8
         InstanceDatapack = 9
+        InstanceSavesInfo = 10
     End Enum
     ''' <summary>
     ''' 获取次级页面的名称。若并非次级页面则返回空字符串，故可以以此判断是否为次级页面。

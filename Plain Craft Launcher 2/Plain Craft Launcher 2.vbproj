@@ -343,6 +343,9 @@
     <Compile Include="Pages\PageInstance\PageInstanceDatapack.xaml.vb">
       <DependentUpon>PageInstanceDatapack.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\PageInstance\PageInstanceSavesInfo.xaml.vb">
+      <DependentUpon>PageInstanceSavesInfo.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Controls\MyDropShadow.vb" />
     <Compile Include="Modules\Base\ModLoader.vb" />
     <Compile Include="Modules\Base\ModNet.vb" />
@@ -707,6 +710,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages\PageInstance\PageInstanceSavesInfo.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Import Include="MeloongCore" />
@@ -745,6 +752,7 @@
     <Compile Include="Modules\Base\MyBitmap.vb" />
     <Compile Include="Modules\ModMain.vb" />
     <Compile Include="Modules\ModNbt.vb" />
+    <Compile Include="Modules\ModNbtFull.vb" />
     <Compile Include="Modules\ModCompFavorites.vb" />
     <Compile Include="Modules\Base\ModBase.vb" />
     <Compile Include="My Project\AssemblyInfo.vb">

@@ -231,11 +231,13 @@ Public Class PageInstanceSaves
 
     Private Sub OpenDetails(Folder As String)
         If String.IsNullOrEmpty(Folder) Then Return
-        MyMsgBox("存档路径：" & Folder & vbCrLf & vbCrLf &
-                 "名称：" & New DirectoryInfo(Folder).Name & vbCrLf &
-                 "修改时间：" & SafeWriteTime(Folder).ToString("yyyy-MM-dd HH:mm:ss"),
-                 "存档详情", "打开文件夹", "关闭",
-                 Button1Action:=Sub() OpenFolder(Folder))
+        If Not Directory.Exists(Folder) Then
+            Hint("存档文件夹不存在", HintType.Red)
+            Return
+        End If
+        PageInstanceSavesInfo.TargetSaveFolder = Folder
+        If FrmInstanceLeft Is Nothing Then FrmInstanceLeft = New PageInstanceLeft
+        FrmInstanceLeft.PageChange(FormMain.PageSubType.InstanceSavesInfo)
     End Sub
 
     Private Sub OpenDatapacks(Folder As String)

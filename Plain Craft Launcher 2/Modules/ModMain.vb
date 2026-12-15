@@ -419,6 +419,7 @@ EndHint:
     Public FrmInstanceScreenshot As PageInstanceScreenshot
     Public FrmInstanceServer As PageInstanceServer
     Public FrmInstanceDatapack As PageInstanceDatapack
+    Public FrmInstanceSavesInfo As PageInstanceSavesInfo
     Public FrmDownloadModify As PageDownloadModify
 
     '资源信息分页声明
